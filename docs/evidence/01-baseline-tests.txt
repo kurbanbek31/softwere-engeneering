@@ -1,0 +1,68 @@
+Baseline commit: 664e03b35e7e9fe18e8ec54059eeb0353bac9a6e
+$ python3 -m unittest -v test_final.py test_ui.py
+test_all_equipment (test_final.Features.test_all_equipment) ... ok
+test_bad_time (test_final.Features.test_bad_time) ... ok
+test_blocked (test_final.Features.test_blocked) ... ok
+test_day_end (test_final.Features.test_day_end) ... ok
+test_empty (test_final.Features.test_empty) ... ok
+test_empty_feedback (test_final.Features.test_empty_feedback) ... ok
+test_exact_capacity (test_final.Features.test_exact_capacity) ... ok
+test_filter_removes_selected (test_final.Features.test_filter_removes_selected) ... ok
+test_immutable_catalog (test_final.Features.test_immutable_catalog) ... ok
+test_insufficient_capacity (test_final.Features.test_insufficient_capacity) ... ok
+test_invalid_attendees (test_final.Features.test_invalid_attendees) ... ok
+test_invalid_time_feedback (test_final.Features.test_invalid_time_feedback) ... ok
+test_recovery (test_final.Features.test_recovery) ... ok
+test_room_switch_integration (test_final.Features.test_room_switch_integration) ... ok
+test_T01 (test_final.Regression.test_T01) ... ok
+test_T02 (test_final.Regression.test_T02) ... ok
+test_T03 (test_final.Regression.test_T03) ... ok
+test_T04 (test_final.Regression.test_T04) ... ok
+test_T05 (test_final.Regression.test_T05) ... ok
+test_T06 (test_final.Regression.test_T06) ... ok
+test_T07 (test_final.Regression.test_T07) ... ok
+test_T08 (test_final.Regression.test_T08) ... ok
+test_T09 (test_final.Regression.test_T09) ... ok
+test_T10 (test_final.Regression.test_T10) ... ok
+test_T11 (test_final.Regression.test_T11) ... ok
+test_T12 (test_final.Regression.test_T12) ... ok
+test_T13 (test_final.Regression.test_T13) ... ok
+test_T14 (test_final.Regression.test_T14) ... ok
+test_T15 (test_final.Regression.test_T15) ... ok
+test_T16 (test_final.Regression.test_T16) ... ok
+test_T17 (test_final.Regression.test_T17) ... ok
+test_T18 (test_final.Regression.test_T18) ... ok
+test_T19 (test_final.Regression.test_T19) ... ok
+test_T20 (test_final.Regression.test_T20) ... ok
+test_T21 (test_final.Regression.test_T21) ... ok
+test_T22 (test_final.Regression.test_T22) ... ok
+test_T23 (test_final.Regression.test_T23) ... ok
+test_T24 (test_final.Regression.test_T24) ... ok
+test_T25 (test_final.Regression.test_T25) ... ok
+test_T26 (test_final.Regression.test_T26) ... ok
+test_T27 (test_final.Regression.test_T27) ... ok
+test_T28 (test_final.Regression.test_T28) ... ok
+test_T29 (test_final.Regression.test_T29) ... ok
+test_T30 (test_final.Regression.test_T30) ... ok
+test_T31 (test_final.Regression.test_T31) ... ok
+test_T32 (test_final.Regression.test_T32) ... ok
+test_T33 (test_final.Regression.test_T33) ... ok
+test_T34 (test_final.Regression.test_T34) ... ok
+test_T35 (test_final.Regression.test_T35) ... ok
+test_T36 (test_final.Regression.test_T36) ... ok
+test_switch_empty_and_recovery (test_ui.UIIntegration.test_switch_empty_and_recovery) ... ok
+
+----------------------------------------------------------------------
+Ran 51 tests in 0.974s
+
+OK
+$ cd initial && python3 -m unittest -v test_booking.py
+test_acceptance_cases (test_booking.BookingTests.test_acceptance_cases) ... ok
+test_nested_lists_remain_unchanged_after_repeated_checks (test_booking.BookingTests.test_nested_lists_remain_unchanged_after_repeated_checks) ... ok
+test_tuple_collection_is_supported (test_booking.BookingTests.test_tuple_collection_is_supported) ... ok
+test_whole_valued_floats_are_not_python_integers (test_booking.BookingTests.test_whole_valued_floats_are_not_python_integers) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.000s
+
+OK

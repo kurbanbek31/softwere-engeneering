@@ -1,0 +1,345 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Practice 13 — Team Workflow — Kerimkul Kurbanbek</title>
+<style>
+@page { size: A4; margin: 16mm 15mm 16mm 15mm; }
+:root{--ink:#1b1f24;--muted:#5b6470;--line:#e3e6ea;--soft:#f5f7f9;--accent:#1f5f8b;--ok:#1d7a46;--okbg:#e8f5ee;--bad:#b4232c;--badbg:#fbecec;--warn:#9a6400;--warnbg:#fdf4e3;--mono:"SF Mono",Menlo,Consolas,monospace}
+*{box-sizing:border-box}
+body{font:10.2pt/1.5 -apple-system,"Helvetica Neue",Helvetica,Arial,sans-serif;color:var(--ink);margin:0}
+h1,h2,h3{line-height:1.2;margin:0}
+h2{font-size:15pt;margin:0 0 3mm;padding-top:1mm;display:flex;gap:3mm;align-items:baseline}
+h2 .n{font:600 9pt var(--mono);color:var(--accent);letter-spacing:.04em}
+h3{font-size:10.5pt;margin:4mm 0 1.5mm}
+p{margin:0 0 2.2mm}
+section{margin:0 0 7mm;break-inside:auto}
+.page{break-before:page}
+code,.mono{font-family:var(--mono);font-size:8.6pt}
+code{background:var(--soft);padding:.2mm 1mm;border-radius:1mm}
+table{width:100%;border-collapse:collapse;margin:1.5mm 0 3mm;font-size:9pt}
+th,td{text-align:left;padding:1.6mm 2mm;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:600;color:var(--muted);font-size:8pt;text-transform:uppercase;letter-spacing:.04em;border-bottom:1.5px solid #c9ced4}
+tr{break-inside:avoid}
+.num{text-align:right;font-variant-numeric:tabular-nums}
+.pill{display:inline-block;font-size:7.8pt;font-weight:600;padding:.3mm 1.8mm;border-radius:9mm;white-space:nowrap}
+.ok{background:var(--okbg);color:var(--ok)} .bad{background:var(--badbg);color:var(--bad)} .warn{background:var(--warnbg);color:var(--warn)} .info{background:#eaf1f7;color:var(--accent)} .grey{background:#eef0f2;color:var(--muted)}
+pre{font:8.2pt/1.45 var(--mono);background:var(--soft);border:1px solid var(--line);border-radius:1.5mm;padding:2.5mm 3mm;margin:1.5mm 0 3mm;white-space:pre-wrap;break-inside:avoid}
+.add{color:var(--ok)} .del{color:var(--bad)} .hunk{color:var(--muted)}
+.card{border:1px solid var(--line);border-radius:2mm;padding:3mm 3.5mm;break-inside:avoid}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:4mm}
+.note{border-left:3px solid var(--warn);background:var(--warnbg);padding:2.2mm 3mm;border-radius:0 1.5mm 1.5mm 0;font-size:9.2pt;margin:2mm 0 3mm}
+.muted{color:var(--muted)}
+ul{margin:0 0 2.5mm;padding-left:5mm} li{margin:.6mm 0}
+/* cover */
+.cover{height:262mm;display:flex;flex-direction:column}
+.cover .top{font:600 8.5pt var(--mono);letter-spacing:.12em;color:var(--accent);text-transform:uppercase}
+.cover h1{font-size:30pt;margin:16mm 0 4mm;letter-spacing:-.01em}
+.cover .sub{font-size:13pt;color:var(--muted);max-width:150mm}
+.meta{margin-top:auto;display:grid;grid-template-columns:38mm 1fr;row-gap:2.2mm;font-size:10pt;border-top:1.5px solid var(--ink);padding-top:5mm}
+.meta div:nth-child(odd){color:var(--muted)}
+.chain{display:flex;align-items:stretch;gap:0;margin:14mm 0 0}
+.chain .step{flex:1;border:1px solid var(--line);padding:2.5mm;font-size:8.4pt;position:relative;background:#fff}
+.chain .step+.step{border-left:none}
+.chain .step b{display:block;font-size:7.5pt;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;margin-bottom:.8mm;font-weight:600}
+.chain .step span{font-family:var(--mono);font-size:8pt}
+/* message mock */
+.msg{border-radius:2mm;padding:3mm 3.5mm;font-weight:600;font-size:9.6pt;border:1px solid}
+.msg.before{background:var(--badbg);border-color:#efc6c9;color:#7d1a20}
+.msg.after{background:var(--okbg);border-color:#bfe3cd;color:#145a33}
+.lbl{font:600 7.8pt var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-bottom:1.5mm}
+.shot{border:1.5px dashed #c9ced4;border-radius:2mm;height:44mm;display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:9pt;text-align:center;padding:4mm}
+.sig{border-bottom:1px solid #9aa3ad;height:8mm}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:3mm;margin:2mm 0 4mm}
+.kpi{border:1px solid var(--line);border-radius:2mm;padding:2.5mm 3mm}
+.kpi .v{font-size:16pt;font-weight:600;font-variant-numeric:tabular-nums}
+.kpi .k{font-size:8pt;color:var(--muted)}
+</style></head><body>
+
+<!-- COVER -->
+<div class="cover">
+  <div class="top">Software Engineering · Practice work #13 · Lesson #13</div>
+  <h1>Team Workflow &amp; Collaboration</h1>
+  <div class="sub">Git repository, issue tracking, pull request, code review and a bounded background-agent plan for the Smart Campus Room Availability Checker.</div>
+
+  <div class="chain">
+    <div class="step"><b>Issue</b><span>#1, #2</span></div>
+    <div class="step"><b>Branch</b><span>fix/duration-feedback</span></div>
+    <div class="step"><b>Commits</b><span>2e3e0a0 · 90001c5</span></div>
+    <div class="step"><b>Pull request</b><span>PR → main</span></div>
+    <div class="step"><b>Reviewer</b><span>teammate (pending)</span></div>
+    <div class="step"><b>Tests</b><span>58 + 4 OK</span></div>
+  </div>
+
+  <div class="meta">
+    <div>Student</div><div><b>Kerimkul Kurbanbek</b></div>
+    <div>Student ID</div><div>24B031845</div>
+    <div>Practice time</div><div>Wednesday, 8:00–11:00</div>
+    <div>Date</div><div>2 December 2026</div>
+    <div>Repository</div><div class="mono">local git repository practice13-smart-campus (included in the ZIP)</div>
+    <div>Baseline commit</div><div class="mono">664e03b35e7e9fe18e8ec54059eeb0353bac9a6e (main)</div>
+    <div>Head of PR branch</div><div class="mono">90001c55e4640022664a7838645709b8d35dd8ea</div>
+    <div>AI tool</div><div>Claude Code (desktop app) · model Claude Opus 5.5 (<code>claude-opus-5-5</code>)</div>
+  </div>
+</div>
+
+<!-- SUMMARY -->
+<section class="page">
+  <h2><span class="n">00</span>Summary</h2>
+  <p>The team change was small and safe on purpose: a 121-minute booking request used to get the generic “Unavailable” sentence, so the user could not tell which rule failed. The fix adds one specific message in <code>controller.py</code>. The booking decision in <code>booking.py</code> and the fictional room data are unchanged.</p>
+  <div class="kpis">
+    <div class="kpi"><div class="v">+13</div><div class="k">lines in controller.py</div></div>
+    <div class="kpi"><div class="v">7</div><div class="k">new regression tests</div></div>
+    <div class="kpi"><div class="v">62/62</div><div class="k">tests pass after fix</div></div>
+    <div class="kpi"><div class="v">0</div><div class="k">changes to booking logic / data</div></div>
+  </div>
+
+  <h3>Evidence matrix</h3>
+  <table>
+    <tr><th style="width:24%">Step</th><th>Reference</th><th style="width:16%">Status</th></tr>
+    <tr><td>Repository + baseline</td><td class="mono">main @ 664e03b — README, .gitignore</td><td><span class="pill ok">Done</span></td></tr>
+    <tr><td>Issue #1 (feedback)</td><td><span class="mono">docs/issue-1.md</span> — bug, ux, AC6</td><td><span class="pill ok">Drafted</span></td></tr>
+    <tr><td>Issue #2 (regression test)</td><td><span class="mono">docs/issue-2.md</span> — test, AC2</td><td><span class="pill ok">Drafted</span></td></tr>
+    <tr><td>Feature branch</td><td class="mono">fix/duration-feedback</td><td><span class="pill ok">Done</span></td></tr>
+    <tr><td>Commits</td><td class="mono">2e3e0a0 fix(controller) … (#1)<br>90001c5 test: … (#2)</td><td><span class="pill ok">Done</span></td></tr>
+    <tr><td>Tests before / after</td><td>docs/evidence/01, 03, 04</td><td><span class="pill ok">Pass</span></td></tr>
+    <tr><td>Pull request</td><td><span class="mono">docs/pull-request.md</span></td><td><span class="pill ok">Drafted</span></td></tr>
+    <tr><td>Human review</td><td>Teammate — section 06</td><td><span class="pill warn">Pending</span></td></tr>
+    <tr><td>AI review (3 roles)</td><td>docs/ai-review-log.md — 8 findings</td><td><span class="pill ok">Done</span></td></tr>
+    <tr><td>Merge</td><td>Blocked by the review gate</td><td><span class="pill bad">No merge yet</span></td></tr>
+  </table>
+  <div class="note"><b>Honesty note.</b> Following the evidence rules, nothing is shown as done unless it was actually run. Human review and merge are marked pending; the teammate fills them in section 06.</div>
+</section>
+
+<!-- TASK 1 -->
+<section class="page">
+  <h2><span class="n">01</span>Create the repository</h2>
+  <ul>
+    <li>Took the final Smart Campus code (Assignment 04) and started a new repository with <code>git init -b main</code>.</li>
+    <li>Added a <b>README</b> with setup steps, test commands, the acceptance criteria and the workflow rules.</li>
+    <li>Added a <b>.gitignore</b> for generated files (<code>__pycache__/</code>, build output), secrets (<code>.env</code>, <code>*.key</code>, <code>*.pem</code>) and OS noise.</li>
+  </ul>
+  <h3>Check that .gitignore works</h3>
+<pre>$ touch .env secrets.key &amp;&amp; python3 -c "import booking"
+$ git check-ignore -v .env secrets.key __pycache__/
+.gitignore:9:.env           .env
+.gitignore:12:*.key         secrets.key
+.gitignore:2:__pycache__/   __pycache__/</pre>
+  <h3>Baseline</h3>
+<pre>$ git log --oneline
+664e03b chore: baseline Smart Campus room checker with README and .gitignore
+$ python3 -m unittest -v test_final.py test_ui.py      →  Ran 51 tests … OK
+$ cd initial &amp;&amp; python3 -m unittest -v test_booking.py →  Ran 4 tests  … OK</pre>
+</section>
+
+<!-- TASK 2 -->
+<section class="page">
+  <h2><span class="n">02</span>Create and triage issues</h2>
+  <div class="grid2">
+    <div class="card">
+      <div class="lbl">Issue #1 · bug · ux · AC6</div>
+      <b>Improve feedback for invalid duration &gt; 120</b>
+      <p class="muted" style="margin-top:1.5mm">Owner: Kerimkul Kurbanbek · Status: In progress · Related: #2</p>
+      <p><b>Current:</b> A101, 12:00–14:01 shows “Unavailable — start must be after 09:00, duration 1–120 minutes, room unblocked, with no overlap.”</p>
+      <p><b>Expected:</b> a specific message with the requested length, the limit and the latest valid end time.</p>
+      <p><b>Acceptance criteria</b></p>
+      <ul><li>121 min → “Too long: 121 minutes … no later than 14:00.”</li><li>120 min still available; 0 min still unavailable</li><li><code>can_book()</code> and data unchanged</li><li>All existing tests pass</li></ul>
+    </div>
+    <div class="card">
+      <div class="lbl">Issue #2 · test · AC2</div>
+      <b>Add a regression test for 121 minutes</b>
+      <p class="muted" style="margin-top:1.5mm">Owner: Kerimkul Kurbanbek · Status: In progress · Related: #1</p>
+      <p><b>Problem:</b> no test checks the <i>message</i> for an over-long request, so it could regress without anyone noticing.</p>
+      <p><b>Acceptance criteria</b></p>
+      <ul><li>Tests for 0, 120 and 121 minutes</li><li>Retest overlap, blocked room, adjacent interval</li><li>Assert the catalog is unchanged</li><li>New test fails on <code>main</code> and passes on the branch</li></ul>
+    </div>
+  </div>
+  <h3>Board</h3>
+  <table>
+    <tr><th>To do</th><th>In progress</th><th>In review</th><th>Done</th></tr>
+    <tr><td class="muted">—</td><td class="muted">—</td><td>#1 Duration feedback<br>#2 121-min regression test</td><td class="muted">— (after merge)</td></tr>
+  </table>
+</section>
+
+<!-- TASK 3 -->
+<section class="page">
+  <h2><span class="n">03</span>Branch and implement</h2>
+  <p>Branch <code>fix/duration-feedback</code> was created from <code>main</code>. Only <code>controller.py</code> changed. Nothing was pushed straight to <code>main</code>.</p>
+<pre><span class="hunk">@@ controller.py — top of file @@</span>
+<span class="add">+MAX_MINUTES = 120  # mirrors the AC2 limit enforced in booking.can_book</span>
+<span class="add">+def format_time(minutes):</span>
+<span class="add">+    return f"{minutes // 60:02}:{minutes % 60:02}"</span>
+<span class="hunk">@@ CampusController.result() @@</span>
+         room = self.selected
+<span class="add">+        # Issue #1: explain an over-long request instead of the generic message.</span>
+<span class="add">+        # Feedback only — can_book() would reject it anyway, so the decision is unchanged.</span>
+<span class="add">+        duration = end - start</span>
+<span class="add">+        if duration &gt; MAX_MINUTES:</span>
+<span class="add">+            return (f"Too long: {duration} minutes requested. "</span>
+<span class="add">+                    f"Bookings can be at most {MAX_MINUTES} minutes (2 hours) — "</span>
+<span class="add">+                    f"choose an end time no later than {format_time(start + MAX_MINUTES)}.")</span>
+         if can_book(start, end, NOW, room.blocked, room.bookings):</pre>
+<pre>$ git log --oneline main..fix/duration-feedback
+90001c5 test: add 121/120/0-minute duration regression tests (#2)
+2e3e0a0 fix(controller): explain &gt;120-minute duration in feedback (#1)</pre>
+  <p class="muted">Why this is safe: every request longer than 120 minutes was already rejected by <code>can_book()</code>. The early return only changes the wording for requests that were going to be refused anyway.</p>
+</section>
+
+<!-- TASK 4 -->
+<section class="page">
+  <h2><span class="n">04</span>Add and run tests</h2>
+  <table>
+    <tr><th>ID</th><th>Case (room A101 unless noted)</th><th>Expected</th><th>Observed before</th><th>Observed after</th><th></th></tr>
+    <tr><td>D0</td><td>11:00–11:00 · 0 min</td><td>Unavailable</td><td>Unavailable (generic)</td><td>Unavailable (generic)</td><td><span class="pill ok">Pass</span></td></tr>
+    <tr><td>D120</td><td>12:00–14:00 · 120 min</td><td>Available</td><td>Available</td><td>Available</td><td><span class="pill ok">Pass</span></td></tr>
+    <tr><td>D121</td><td>12:00–14:01 · 121 min</td><td>“Too long … 14:00”</td><td>Generic unavailable</td><td>Too long: 121 minutes … 14:00</td><td><span class="pill ok">Fixed</span></td></tr>
+    <tr><td>OV</td><td>10:30–11:30 · overlaps 10:00–11:00</td><td>Unavailable</td><td>Unavailable</td><td>Unavailable</td><td><span class="pill ok">Pass</span></td></tr>
+    <tr><td>ADJ</td><td>11:00–12:00 · touches booking end</td><td>Available</td><td>Available</td><td>Available</td><td><span class="pill ok">Pass</span></td></tr>
+    <tr><td>BLK</td><td>D404 · 11:00–12:00 · blocked</td><td>Unavailable</td><td>Unavailable</td><td>Unavailable</td><td><span class="pill ok">Pass</span></td></tr>
+    <tr><td>BLK121</td><td>D404 · 12:00–14:01</td><td>Not available</td><td>Unavailable</td><td>Too long (not available)</td><td><span class="pill ok">Pass</span></td></tr>
+    <tr><td>DATA</td><td>All rooms × 0/120/121 min</td><td>ROOMS unchanged</td><td>Unchanged</td><td>Unchanged</td><td><span class="pill ok">Pass</span></td></tr>
+  </table>
+  <h3>Test runs (actual output)</h3>
+<pre>$ python3 -m unittest -v test_final.py test_duration_feedback.py test_ui.py   # branch 90001c5
+test_0_minutes_still_unavailable ... ok
+test_120_minutes_still_available ... ok
+test_121_minutes_decision_still_rejected ... ok
+test_121_minutes_gets_specific_message ... ok
+test_bookings_unchanged ... ok
+test_long_request_on_blocked_room_is_never_available ... ok
+test_overlap_blocked_adjacent_unchanged ... ok
+test_switch_empty_and_recovery ... ok
+Ran 58 tests in 0.328s
+OK
+$ cd initial &amp;&amp; python3 -m unittest test_booking.py   →  Ran 4 tests … OK</pre>
+  <h3>Does the new test actually catch the bug? (run against main)</h3>
+<pre>FAIL: test_121_minutes_gets_specific_message
+AssertionError: False is not true : Unavailable — start must be after 09:00, duration 1–120 minutes, …
+Ran 7 tests — FAILED (failures=1)</pre>
+</section>
+
+<!-- TASK 5 -->
+<section class="page">
+  <h2><span class="n">05</span>Open a pull request</h2>
+  <table>
+    <tr><th style="width:22%">Field</th><th>Value</th></tr>
+    <tr><td>PR</td><td class="mono">docs/pull-request.md (to be opened on GitHub)</td></tr>
+    <tr><td>Title</td><td>Explain &gt;120-minute duration in availability feedback</td></tr>
+    <tr><td>Base ← head</td><td class="mono">main ← fix/duration-feedback</td></tr>
+    <tr><td>Linked issues</td><td>Closes #1, Closes #2</td></tr>
+    <tr><td>Changed files</td><td><code>controller.py</code> (+13), <code>test_duration_feedback.py</code> (new, 7 tests), <code>README.md</code> (test command)</td></tr>
+    <tr><td>Not changed</td><td><code>booking.py</code>, <code>catalog.py</code>, <code>app.py</code>, fictional data</td></tr>
+    <tr><td>Test evidence</td><td>Before: 51 + 4 OK · After: 58 + 4 OK · New test fails on main</td></tr>
+    <tr><td>Risks</td><td>The limit 120 is now written in two places (<code>booking.py:24</code>, <code>controller.py:5</code>). A blocked room with a long request says “Too long” rather than “blocked”.</td></tr>
+    <tr><td>Reviewer</td><td>Teammate requested; the author does not approve their own PR</td></tr>
+  </table>
+  <h3>Before / after: validation message (12:00–14:01, room A101)</h3>
+  <div class="grid2">
+    <div><div class="lbl">Before · main 664e03b</div><div class="msg before">Unavailable — start must be after 09:00, duration 1–120 minutes, room unblocked, with no overlap.</div></div>
+    <div><div class="lbl">After · fix/duration-feedback 90001c5</div><div class="msg after">Too long: 121 minutes requested. Bookings can be at most 120 minutes (2 hours) — choose an end time no later than 14:00.</div></div>
+  </div>
+  <p class="muted" style="margin-top:2mm">The text in both cards is the exact output of <code>CampusController.result()</code> (docs/evidence/02 and 05). The GUI screenshots below come from running <code>python3 app.py</code> on each commit.</p>
+  <div class="grid2" style="margin-top:2mm">
+    <div class="shot">GUI screenshot — before<br>(paste: main, Start 12:00, End 14:01)</div>
+    <div class="shot">GUI screenshot — after<br>(paste: fix/duration-feedback, Start 12:00, End 14:01)</div>
+  </div>
+</section>
+
+<!-- TASK 6 -->
+<section class="page">
+  <h2><span class="n">06</span>Human code review</h2>
+  <p>The reviewer reads the diff together with the acceptance criteria in Issues #1 and #2 and checks behaviour, security, readability and regression coverage. This part is filled in by the teammate, not by the author or the AI.</p>
+  <table>
+    <tr><th style="width:28%">Item</th><th>Teammate's entry</th></tr>
+    <tr><td>Reviewer (name, ID)</td><td><div class="sig"></div></td></tr>
+    <tr><td>Comment 1</td><td><div class="sig"></div></td></tr>
+    <tr><td>Author's reply / change</td><td><div class="sig"></div></td></tr>
+    <tr><td>Comment 2</td><td><div class="sig"></div></td></tr>
+    <tr><td>Author's reply / change</td><td><div class="sig"></div></td></tr>
+    <tr><td>Decision</td><td>☐ Approve &nbsp;&nbsp; ☐ Request changes &nbsp;&nbsp; ☐ Reject — reason: <div class="sig"></div></td></tr>
+  </table>
+</section>
+
+<!-- TASK 7 -->
+<section class="page">
+  <h2><span class="n">07</span>Simulated AI-agent review</h2>
+  <p>Claude Code reviewed <code>git diff main...fix/duration-feedback</code> in read-only mode, taking three roles in turn. Each claim was then checked against the code or a test before it was accepted.</p>
+  <table>
+    <tr><th>#</th><th>Role</th><th>Finding</th><th>Evidence</th><th>Severity</th><th>Status</th></tr>
+    <tr><td>S1</td><td>Security</td><td>No secrets, no network and no new input path; times still go through <code>parse_time()</code>.</td><td class="mono">controller.py:43</td><td><span class="pill info">Info</span></td><td><span class="pill ok">Confirmed</span></td></tr>
+    <tr><td>S2</td><td>Security</td><td>Blocked room + over-long request says “Too long”, not “blocked”. It is never shown as available.</td><td class="mono">controller.py:50–53</td><td><span class="pill grey">Low</span></td><td><span class="pill ok">Confirmed</span></td></tr>
+    <tr><td>P1</td><td>Performance</td><td>Early return skips the overlap loop for long requests. No slowdown.</td><td class="mono">controller.py:50</td><td><span class="pill info">Info</span></td><td><span class="pill ok">Confirmed</span></td></tr>
+    <tr><td>P2</td><td>Performance</td><td>“<code>format_time</code> slows every check.”</td><td class="mono">controller.py:8</td><td>—</td><td><span class="pill bad">Unsupported</span></td></tr>
+    <tr><td>T1</td><td>Tests</td><td><code>MAX_MINUTES</code> repeats the literal 120 in booking.py, so the two can drift apart.</td><td class="mono">controller.py:5<br>booking.py:24</td><td><span class="pill warn">Medium</span></td><td><span class="pill ok">Confirmed</span></td></tr>
+    <tr><td>T2</td><td>Tests</td><td><code>test_ui.py</code> does not check the new message in the GUI.</td><td class="mono">test_ui.py</td><td><span class="pill grey">Low</span></td><td><span class="pill ok">Confirmed</span></td></tr>
+    <tr><td>T3</td><td>Tests</td><td>“The suggested end time can go past 24:00.”</td><td class="mono">controller.py:53</td><td>—</td><td><span class="pill bad">Unsupported</span></td></tr>
+    <tr><td>T4</td><td>Tests</td><td>The long message may wrap badly at the 420 px label width.</td><td class="mono">app.py:43</td><td><span class="pill grey">Low</span></td><td><span class="pill warn">Unverified</span></td></tr>
+  </table>
+  <h3>How each claim was checked</h3>
+  <ul>
+    <li><b>S2</b> — covered by <code>test_long_request_on_blocked_room_is_never_available</code> (passes).</li>
+    <li><b>P2</b> — rejected: <code>format_time</code> runs only for invalid requests and builds a single string.</li>
+    <li><b>T1</b> — confirmed with <code>grep -n 120</code>. Follow-up: export one constant from <code>booking.py</code> in a separate issue.</li>
+    <li><b>T3</b> — rejected: if duration &gt; 120, then start + 120 &lt; end ≤ 1440, so the suggested time is always before 24:00.</li>
+    <li><b>T4</b> — left unverified: it needs a human to look at the GUI screenshot.</li>
+  </ul>
+</section>
+
+<!-- TASK 8 -->
+<section class="page">
+  <h2><span class="n">08</span>Background-agent task design (Issue #2)</h2>
+  <div class="card">
+    <div class="lbl">Prompt given to a hypothetical background agent</div>
+    <p><b>Goal.</b> On a new branch, add a regression test proving that a 121-minute request in Smart Campus is rejected with the “Too long” message. Use only the fictional catalog.</p>
+    <table>
+      <tr><th style="width:24%">Boundary</th><th>Rule</th></tr>
+      <tr><td>Allowed files</td><td>Write: <code>test_duration_feedback.py</code>. Read-only: <code>booking.py</code>, <code>controller.py</code>, <code>catalog.py</code>, <code>initial/</code></td></tr>
+      <tr><td>Allowed commands</td><td><code>git checkout -b agent/issue-2-121min-test</code>, <code>git diff</code>, <code>git commit</code>, <code>python3 -m unittest -v test_final.py test_duration_feedback.py</code></td></tr>
+      <tr><td>Runtime / sandbox</td><td>Isolated container, Python 3.10+ standard library only, no network, no package installs, 15-minute limit</td></tr>
+      <tr><td>Forbidden</td><td>Secrets and <code>.env</code>; production data or hosts; deploying; pushing to or merging into <code>main</code>; force-push; editing <code>booking.py</code> or <code>catalog.py</code>; skipping or deleting tests</td></tr>
+      <tr><td>Must return</td><td>Branch name, full <code>git diff</code>, complete test log, PR description (problem, files, evidence, risks) linked to #2</td></tr>
+    </table>
+  </div>
+  <h3>Human approval gate</h3>
+  <ul><li>A teammate reads the diff and re-runs the tests on their own machine.</li><li>The PR needs one human approval and green tests. Only a human presses Merge.</li><li>The agent has no permission to merge or deploy.</li></ul>
+  <h3>Rollback</h3>
+  <ul><li>Before merge: close the PR and delete <code>agent/issue-2-121min-test</code>.</li><li>After merge: <code>git revert &lt;merge-commit&gt;</code> in a new PR that goes through the same review.</li></ul>
+</section>
+
+<!-- TASK 9 -->
+<section class="page">
+  <h2><span class="n">09</span>Resolve and merge safely</h2>
+  <table>
+    <tr><th>Review gate</th><th>State</th></tr>
+    <tr><td>Issue is clear and linked to the PR</td><td><span class="pill ok">Yes</span></td></tr>
+    <tr><td>Diff is focused; no secrets or unrelated changes</td><td><span class="pill ok">Yes</span> (3 files, booking logic untouched)</td></tr>
+    <tr><td>Required tests pass and evidence is visible</td><td><span class="pill ok">Yes</span> 58 + 4 OK</td></tr>
+    <tr><td>Reviewer questions answered</td><td><span class="pill warn">Waiting for review</span></td></tr>
+    <tr><td>Human reviewer approved</td><td><span class="pill warn">Not yet</span></td></tr>
+  </table>
+  <div class="note"><b>Decision: NO MERGE (yet).</b> The blocker is the missing human approval. Next steps: (1) the teammate reviews and leaves ≥ 2 comments; (2) the author replies or pushes fixes and re-runs the tests; (3) after approval, squash-merge the PR into <code>main</code>, which closes #1 and #2, and record the final commit.</div>
+  <h3>Final commit history (branch)</h3>
+<pre>90001c5 test: add 121/120/0-minute duration regression tests (#2)
+2e3e0a0 fix(controller): explain &gt;120-minute duration in feedback (#1)
+664e03b chore: baseline Smart Campus room checker with README and .gitignore</pre>
+</section>
+
+<!-- REFLECTION -->
+<section class="page">
+  <h2><span class="n">10</span>Reflection</h2>
+  <p><b>What the workflow prevented.</b> Writing Issue #1 first, with acceptance criteria, kept the change to one message. Without that, it would have been tempting to “improve” <code>can_book()</code> too, which the scenario forbids. Running the new test against <code>main</code> showed that it really catches the bug; a test that passes on both versions would prove nothing.</p>
+  <p><b>What the review improved.</b> Splitting the AI review into security, performance and test roles produced eight findings. Checking each one mattered: two were wrong (P2, T3) and one cannot be decided without a person looking at the GUI (T4). The useful finding was T1, the duplicated 120-minute limit. It is a real maintenance risk and becomes a follow-up issue, not part of this PR.</p>
+  <p><b>Human / AI split.</b> The AI drafted code, tests and review notes and ran the commands. Approval, the merge decision and the GUI check stay with people. The background-agent plan encodes the same rule: the agent can propose a branch and a PR, but it cannot merge or deploy.</p>
+
+  <h2 style="margin-top:7mm"><span class="n">11</span>Submission checklist</h2>
+  <table>
+    <tr><th>Required item</th><th>Where</th></tr>
+    <tr><td>AI tool name, version, model</td><td>Cover page</td></tr>
+    <tr><td>Repository name, baseline / final commits</td><td>Cover, sections 01 and 09</td></tr>
+    <tr><td>Two issues with owners and acceptance criteria</td><td>Section 02, <code>docs/issue-1.md</code>, <code>docs/issue-2.md</code></td></tr>
+    <tr><td>Feature branch, PR description, human review evidence</td><td>Sections 03, 05, 06</td></tr>
+    <tr><td>Test table: expected vs observed</td><td>Section 04</td></tr>
+    <tr><td>AI review log, background-agent safeguards plan</td><td>Sections 07, 08</td></tr>
+    <tr><td>Reflection</td><td>Section 10</td></tr>
+    <tr><td>Public repository link</td><td class="mono">to be added after the repository is pushed</td></tr>
+  </table>
+</section>
+</body></html>

@@ -1,0 +1,7 @@
+$ python3 docs/evidence/show_messages.py   # BEFORE fix, commit 664e03b
+A101 11:00-11:00 (0 min): Unavailable — start must be after 09:00, duration 1–120 minutes, room unblocked, with no overlap.
+A101 12:00-14:00 (120 min): Available — this check does not create a booking.
+A101 12:00-14:01 (121 min): Unavailable — start must be after 09:00, duration 1–120 minutes, room unblocked, with no overlap.
+A101 10:30-11:30 (overlap A101 10:00-11:00): Unavailable — start must be after 09:00, duration 1–120 minutes, room unblocked, with no overlap.
+A101 11:00-12:00 (adjacent A101): Available — this check does not create a booking.
+D404 11:00-12:00 (blocked): Unavailable — start must be after 09:00, duration 1–120 minutes, room unblocked, with no overlap.

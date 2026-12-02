@@ -1,0 +1,9 @@
+$ touch .env secrets.key && python3 -c "import booking"  # creates __pycache__
+$ git status --short --ignored
+?? docs/
+!! .env
+!! secrets.key
+$ git check-ignore -v .env secrets.key __pycache__/
+.gitignore:9:.env	.env
+.gitignore:12:*.key	secrets.key
+.gitignore:2:__pycache__/	__pycache__/

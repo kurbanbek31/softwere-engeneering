@@ -1,0 +1,23 @@
+$ # new test file run against BASELINE controller.py (main, 664e03b)
+$ python3 -m unittest -v test_duration_feedback.py
+test_0_minutes_still_unavailable (test_duration_feedback.DurationFeedback.test_0_minutes_still_unavailable) ... ok
+test_120_minutes_still_available (test_duration_feedback.DurationFeedback.test_120_minutes_still_available) ... ok
+test_121_minutes_decision_still_rejected (test_duration_feedback.DurationFeedback.test_121_minutes_decision_still_rejected) ... ok
+test_121_minutes_gets_specific_message (test_duration_feedback.DurationFeedback.test_121_minutes_gets_specific_message) ... FAIL
+test_bookings_unchanged (test_duration_feedback.DurationFeedback.test_bookings_unchanged) ... ok
+test_long_request_on_blocked_room_is_never_available (test_duration_feedback.DurationFeedback.test_long_request_on_blocked_room_is_never_available) ... ok
+test_overlap_blocked_adjacent_unchanged (test_duration_feedback.DurationFeedback.test_overlap_blocked_adjacent_unchanged) ... ok
+
+======================================================================
+FAIL: test_121_minutes_gets_specific_message (test_duration_feedback.DurationFeedback.test_121_minutes_gets_specific_message)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "./test_duration_feedback.py", line 19, in test_121_minutes_gets_specific_message
+    self.assertTrue(msg.startswith("Too long: 121 minutes requested."), msg)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: False is not true : Unavailable — start must be after 09:00, duration 1–120 minutes, room unblocked, with no overlap.
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.001s
+
+FAILED (failures=1)
