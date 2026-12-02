@@ -2,6 +2,12 @@ from booking import can_book
 from catalog import ROOMS, NOW
 from filters import filter_rooms
 
+MAX_MINUTES = 120  # mirrors the AC2 limit enforced in booking.can_book
+
+
+def format_time(minutes):
+    return f"{minutes // 60:02}:{minutes % 60:02}"
+
 def parse_time(value):
     parts = value.split(":")
     if len(parts) != 2 or any(len(x) != 2 or not x.isascii() or not x.isdigit() for x in parts):
@@ -38,6 +44,13 @@ class CampusController:
         except ValueError as error:
             return str(error)
         room = self.selected
+        # Issue #1: explain an over-long request instead of the generic message.
+        # Feedback only — can_book() would reject it anyway, so the decision is unchanged.
+        duration = end - start
+        if duration > MAX_MINUTES:
+            return (f"Too long: {duration} minutes requested. "
+                    f"Bookings can be at most {MAX_MINUTES} minutes (2 hours) — "
+                    f"choose an end time no later than {format_time(start + MAX_MINUTES)}.")
         if can_book(start, end, NOW, room.blocked, room.bookings):
             return "Available — this check does not create a booking."
         return "Unavailable — start must be after 09:00, duration 1–120 minutes, room unblocked, with no overlap."
