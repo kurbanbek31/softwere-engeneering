@@ -18,7 +18,7 @@ python3 app.py                     # run the GUI
 
 ## Tests
 ```sh
-python3 -m unittest -v test_final.py          # logic + controller tests (no display needed)
+python3 -m unittest -v test_final.py test_duration_feedback.py  # logic + controller tests (no display needed)
 python3 -m unittest -v test_ui.py             # Tkinter UI test (needs a graphical session)
 cd initial && python3 -m unittest -v test_booking.py   # original acceptance suite
 ```
